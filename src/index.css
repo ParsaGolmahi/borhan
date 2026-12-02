@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --role-accent: #2563EB;
+  --role-accent-2: #0EA5E9;
+  --role-accent-hover: #1D4ED8;
+  --role-soft: #EFF6FF;
+  --role-soft-border: #BFDBFE;
+  --role-text: #1D4ED8;
+  --role-gradient: linear-gradient(135deg, #2563EB 0%, #0284C7 100%);
+  --role-banner-bg: linear-gradient(135deg, #EFF6FF 0%, #ECFEFF 55%, #FFFFFF 100%);
+}
+
+.dark {
+  --role-accent: #3B82F6;
+  --role-accent-2: #38BDF8;
+  --role-accent-hover: #2563EB;
+  --role-soft: rgba(37, 99, 235, 0.2);
+  --role-soft-border: rgba(59, 130, 246, 0.42);
+  --role-text: #93C5FD;
+  --role-gradient: linear-gradient(135deg, #2563EB 0%, #0284C7 100%);
+  --role-banner-bg: linear-gradient(135deg, rgba(30, 58, 138, 0.42) 0%, rgba(14, 116, 144, 0.28) 55%, rgba(15, 23, 42, 0.95) 100%);
+}
+
+/* Student Role: Vibrant Academic Sapphire & Sky Blue */
+[data-role="student"] {
+  --role-accent: #2563EB;
+  --role-accent-2: #0EA5E9;
+  --role-accent-hover: #1D4ED8;
+  --role-soft: #EFF6FF;
+  --role-soft-border: #93C5FD;
+  --role-text: #1D4ED8;
+  --role-gradient: linear-gradient(135deg, #2563EB 0%, #0284C7 100%);
+  --role-banner-bg: linear-gradient(135deg, #EFF6FF 0%, #E0F2FE 55%, #FFFFFF 100%);
+}
+.dark [data-role="student"] {
+  --role-accent: #3B82F6;
+  --role-accent-2: #38BDF8;
+  --role-accent-hover: #2563EB;
+  --role-soft: rgba(37, 99, 235, 0.2);
+  --role-soft-border: rgba(96, 165, 250, 0.42);
+  --role-text: #93C5FD;
+  --role-gradient: linear-gradient(135deg, #2563EB 0%, #0284C7 100%);
+  --role-banner-bg: linear-gradient(135deg, rgba(30, 58, 138, 0.48) 0%, rgba(12, 74, 110, 0.32) 55%, rgba(15, 23, 42, 0.96) 100%);
+}
+
+/* Teacher Role: Vibrant Emerald & Teal Green */
+[data-role="teacher"] {
+  --role-accent: #059669;
+  --role-accent-2: #0D9488;
+  --role-accent-hover: #047857;
+  --role-soft: #ECFDF5;
+  --role-soft-border: #6EE7B7;
+  --role-text: #047857;
+  --role-gradient: linear-gradient(135deg, #059669 0%, #0D9488 100%);
+  --role-banner-bg: linear-gradient(135deg, #ECFDF5 0%, #CCFBF1 55%, #FFFFFF 100%);
+}
+.dark [data-role="teacher"] {
+  --role-accent: #10B981;
+  --role-accent-2: #14B8A6;
+  --role-accent-hover: #059669;
+  --role-soft: rgba(16, 185, 129, 0.2);
+  --role-soft-border: rgba(52, 211, 153, 0.42);
+  --role-text: #6EE7B7;
+  --role-gradient: linear-gradient(135deg, #059669 0%, #0D9488 100%);
+  --role-banner-bg: linear-gradient(135deg, rgba(6, 78, 59, 0.5) 0%, rgba(17, 94, 89, 0.34) 55%, rgba(15, 23, 42, 0.96) 100%);
+}
+
+/* School Admin Role: Confident Crimson & Rose */
+[data-role="admin"] {
+  --role-accent: #DC2626;
+  --role-accent-2: #E11D48;
+  --role-accent-hover: #B91C1C;
+  --role-soft: #FEF2F2;
+  --role-soft-border: #FCA5A5;
+  --role-text: #B91C1C;
+  --role-gradient: linear-gradient(135deg, #DC2626 0%, #E11D48 100%);
+  --role-banner-bg: linear-gradient(135deg, #FEF2F2 0%, #FFE4E6 55%, #FFFFFF 100%);
+}
+.dark [data-role="admin"] {
+  --role-accent: #EF4444;
+  --role-accent-2: #FB7185;
+  --role-accent-hover: #DC2626;
+  --role-soft: rgba(239, 68, 68, 0.2);
+  --role-soft-border: rgba(248, 113, 113, 0.42);
+  --role-text: #FCA5A5;
+  --role-gradient: linear-gradient(135deg, #DC2626 0%, #E11D48 100%);
+  --role-banner-bg: linear-gradient(135deg, rgba(127, 29, 29, 0.48) 0%, rgba(136, 19, 55, 0.32) 55%, rgba(15, 23, 42, 0.96) 100%);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" 1, "tnum" 1;
+    scroll-behavior: smooth;
+    letter-spacing: -0.005em;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--role-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.math-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  border-radius: 1.125rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.03);
+}
+
+.dark .surface-card {
+  background-color: #0F172A;
+  border-color: rgba(51, 65, 85, 0.85);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.32);
+}
+
+.role-btn-primary {
+  background: var(--role-gradient);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px -3px color-mix(in srgb, var(--role-accent) 42%, transparent);
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+.role-btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.role-btn-primary:active {
+  transform: translateY(0);
+}
+
+.role-banner {
+  background: var(--role-banner-bg);
+  border: 1px solid var(--role-soft-border);
+  border-radius: 1.25rem;
+}
+
+.role-soft-box {
+  background-color: var(--role-soft);
+  border: 1px solid var(--role-soft-border);
+  color: var(--role-text);
+}
+
+.role-nav-active {
+  background: var(--role-gradient);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--role-accent) 48%, transparent);
+}
+
+.role-text {
+  color: var(--role-text);
+}
+
+/* Crisp Persian A4 PDF Exam Print Layout */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-exam-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
